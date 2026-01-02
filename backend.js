@@ -1,3 +1,5 @@
+const orders = []
+
 const express = require("express")
 const app = express()
 
@@ -13,6 +15,10 @@ app.get("/", (req, res) => {
     res.sendFile(__dirname + "/pasieka.html")
 })
 
+app.get("/orders", (req,res) => {
+        res.json(orders)
+    })
+
 // Obsługa zamówienia
 app.post("/order", (req,res) => {
     const small = Number(req.body.small || 0)
@@ -21,6 +27,14 @@ app.post("/order", (req,res) => {
     const total = 
     small * PRICE_SMALL + 
     large * PRICE_LARGE
+
+    orders.push({
+        id: orders.length + 1,
+        small,
+        large,
+        total,
+        date: new Date()
+    })
 
     res.json({
         message: "Zamówienie przyjęte",
