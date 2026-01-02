@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasieka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div>
+        <h1>Witamy w pasiece!</h1>
+        <p>Złóż zamowienie</p>
+
+        <form id="orderForm" method="POST" action="/order">
+            <label>Małe miody:<input type="number" name="small" min="0" value="0"></label><br><br>
+            <label>Duże miody:<input type="number" name="large" min="0" value="0"></label><br><br>
+            <input type="submit" value="Składam zamówienie">
+        </form>
+        <div id="result"></div>
+    </div>
+    <script>
+        document.getElementById("orderForm").addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            const small = document.querySelector('[name="small"]').value
+            const large = document.querySelector('[name="large"]').value
+
+            const res = await fetch("/order",{
+                method: "POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body: JSON.stringify({small, large})
+            })
+
+            const data = await res.json()
+
+            document.getElementById("result").innerHTML = 
+            `<h2>${data.message}</h2>
+            <p>Małe miody: <strong>${data.zamówienie.małe_miody}</strong></p>
+            <p>Duże miody: <strong>${data.zamówienie.duże_miody}</strong></p>
+            <p><strong>Cena: ${data.cena}</strong></p>`
+        })
+    </script>
+</body>
+</html>
